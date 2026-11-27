@@ -2,20 +2,20 @@
 CC=g++
 
 # Enforce C++ 2011 as the language standard
-CXXFLAGS=-std=c++11 
+CXXFLAGS=-std=c++11
 
-# Enable all standard warnings, uninitialized variable warnings, 
+# Enable all standard warnings, uninitialized variable warnings,
 # and treat all warnings as errors
 CXXFLAGS+= -Wall
 
-# NOTE: comment following line temporarily if 
+# NOTE: comment following line temporarily if
 # your development environment is failing
-# due to these settings - it is important that 
+# due to these settings - it is important that
 # you fix your environment at some point.
 CXXFLAGS+=-fsanitize=address -fsanitize=undefined
 
 # Object Files
-OBJS=book.o borrower.o tree.o lcms.o main.o 
+OBJS=book.o borrower.o tree.o lcms.o main.o
 # Target
 TARGET=lcms
 
@@ -28,12 +28,12 @@ book.o:	book.h book.cpp
 borrower.o: borrower.cpp borrower.h
 	@echo "Compiling: $^ -> $@"
 	$(CC) $(CXXFLAGS) -c borrower.cpp
-tree.o:	tree.h tree.cpp
+tree.o:	tree.h Tree.cpp
 	@echo "Compiling: $^ -> $@"
-	$(CC) $(CXXFLAGS) -c tree.cpp
+	$(CC) $(CXXFLAGS) -c Tree.cpp -o tree.o
 lcms.o:	lcms.h lcms.cpp
 	@echo "Compiling: $^ -> $@"
-	$(CC) $(CXXFLAGS) -c lcms.cpp		
+	$(CC) $(CXXFLAGS) -c lcms.cpp
 main.o:	main.cpp
 	@echo "Compiling: $< -> $@"
 	$(CC) $(CXXFLAGS) -c  main.cpp
